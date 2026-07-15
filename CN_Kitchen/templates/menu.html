@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu - CN KITCHEN</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        .menu-section {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #3e2723;
+            box-shadow: 5px 5px 0px #e67e22;
+        }
+        .timing-header {
+            background: #3e2723;
+            color: #e67e22;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            border-bottom: 1px solid #eee;
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .add-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body style="background: #fdf5e6; font-family: 'Poppins', sans-serif; padding: 20px;">
+
+    <h1 style="text-align: center; color: #3e2723; font-size: 3rem; margin-bottom: 5px;">ELITE MENU</h1>
+    <p style="text-align: center; color: #a67c52; letter-spacing: 3px; margin-bottom: 40px;">Serving Freshness All Day</p>
+
+    {% for category, items in categories.items() %}
+    <div class="menu-section">
+        <div class="timing-header">{{ category }}</div>
+        <div style="padding: 10px;">
+            {% for item in items %}
+            <div class="menu-item">
+                <div>
+                    <span style="font-weight: bold; color: #333;">{{ item.name }}</span>
+                    <br>
+                    <span style="color: #27ae60; font-size: 0.9rem;">₹{{ item.price }}</span>
+                </div>
+                <button class="add-btn" onclick="addToCart('{{ item.id }}', '{{ item.name }}')">ADD +</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div style="text-align: center; margin-top: 50px; padding-bottom: 50px;">
+        <a href="{{ url_for('cart') }}" class="action-btn" style="background: #1a1a1a; color: white; padding: 15px 40px; text-decoration: none; border-radius: 50px; font-weight: bold;">VIEW CART 🛒</a>
+        <br><br>
+        <a href="{{ url_for('home') }}" style="color: #3e2723; font-weight: bold;">← BACK TO HOME</a>
+    </div>
+
+    <script>
+        function addToCart(id, name) {
+            fetch('/add_to_cart/' + id)
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === "success") {
+                    alert(name + " has been added to your cart!");
+                }
+            });
+        }
+    </script>
+</body>
+</html>

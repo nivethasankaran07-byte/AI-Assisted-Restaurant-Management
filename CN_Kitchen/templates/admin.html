@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - CN KITCHEN</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body style="background: #fdf5e6; padding: 40px;">
+    <div style="max-width: 800px; margin: auto; background: white; padding: 30px; border: 3px solid #3e2723; border-radius: 15px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="color: #3e2723;">MANAGEMENT DASHBOARD</h2>
+            <a href="/admin/logout" style="color: red; font-weight: bold; text-decoration: none;">LOGOUT</a>
+        </div>
+<div style="background: #fff8f0; padding: 20px; border-radius: 10px; margin-bottom: 30px; border: 1px solid #e67e22;">
+    <h3>Add New Dish</h3>
+    <form action="/admin/add" method="POST" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <input type="text" name="name" placeholder="Dish Name" required style="padding: 8px;">
+        <input type="number" name="price" placeholder="Price" required style="padding: 8px;">
+        <select name="category" style="padding: 8px;">
+            <option value="Morning Tiffin">Morning Tiffin</option>
+            <option value="Afternoon Lunch">Afternoon Lunch</option>
+            <option value="Evening Snacks">Evening Snacks</option>
+            <option value="Night Dinner">Night Dinner</option>
+        </select>
+        <button type="submit" style="background: #27ae60; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">+ Add Item</button>
+    </form>
+</div>
+
+<table style="width: 100%; border-collapse: collapse;">
+    <tr style="background: #3e2723; color: white;">
+        <th>Dish Name</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for item in items %}
+    <tr style="border-bottom: 1px solid #ddd; text-align: center;">
+        <td style="padding: 15px;">{{ item['name'] }}</td>
+        <td>₹{{ item['price'] }}</td>
+        <td>{{ "AVAILABLE" if item['available'] == 1 else "SOLD OUT" }}</td>
+        <td>
+            <a href="/toggle/{{ item['id'] }}" style="color: blue; margin-right: 10px;">Toggle</a>
+            <a href="/admin/delete/{{ item['id'] }}" 
+               onclick="return confirm('Are you sure?')" 
+               style="color: red; text-decoration: none; font-weight: bold;">[X] Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+        
+        <p><i>Note: Changes here reflect instantly in the AI Assistant's responses.</i></p>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <tr style="background: #3e2723; color: white;">
+                <th style="padding: 10px;">Dish Name</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for item in items %}
+            <tr style="border-bottom: 1px solid #ddd; text-align: center;">
+                <td style="padding: 15px;">{{ item['name'] }}</td>
+                <td>₹{{ item['price'] }}</td>
+                <td>
+                    {% if item['available'] == 1 %}
+                    <span style="color: green; font-weight: bold;">AVAILABLE</span>
+                    {% else %}
+                    <span style="color: red; font-weight: bold;">SOLD OUT</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/toggle/{{ item['id'] }}" style="text-decoration: none; background: #e67e22; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem;">TOGGLE STATUS</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/" style="color: #3e2723;">← Back to Website</a>
+        </div>
+    </div>
+</body>
+</html>

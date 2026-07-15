@@ -1,0 +1,111 @@
+/* Import Modern Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdf5e6; /* Cream background */
+    color: #3e2723; /* Dark brown text */
+}
+
+/* --- HOME PAGE HERO --- */
+.home-hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1500&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.bold-logo {
+    font-family: 'Bree Serif', serif;
+    font-size: 5rem;
+    color: #e67e22; /* Orange accent */
+    margin: 0;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+}
+
+/* --- NAVIGATION BUTTONS --- */
+.nav-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.action-btn {
+    text-decoration: none;
+    color: white;
+    background: #e67e22;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.action-btn:hover {
+    background: #3e2723;
+    border-color: #e67e22;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+}
+
+/* --- AI CHATBOT UI --- */
+#chat-window {
+    position: fixed;
+    bottom: 85px;
+    right: 20px;
+    width: 320px;
+    height: 420px;
+    background: white;
+    border: 3px solid #3e2723;
+    border-radius: 15px;
+    display: none; /* Controlled by JS */
+    flex-direction: column;
+    z-index: 3000;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* --- MENU CARDS --- */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-left: 6px solid #e67e22;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+/* --- REVIEWS --- */
+.review-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 8px solid #3e2723;
+    margin: 15px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* --- TRACKER BAR --- */
+#bar {
+    border-radius: 10px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}

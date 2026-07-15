@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CN KITCHEN | Home</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        /* Smooth scrolling and fonts */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* The Elite Hero Section */
+        .home-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Using a dark overlay so the white text pops against the food image */
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('/static/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .bold-logo {
+            font-size: 6rem;
+            color: white; /* Changed to White */
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -2px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+        }
+
+        .sub-logo {
+            color: #f1c40f; /* Elite Gold color */
+            font-weight: bold;
+            letter-spacing: 8px;
+            font-size: 1.2rem;
+            margin-top: -10px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .action-btn {
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-order { background: #1a1a1a; color: white; border: 2px solid #1a1a1a; }
+        .btn-about { background: #d99152; color: white; border: 2px solid #d99152; }
+        .btn-outline { background: transparent; color: white; border: 2px solid white; }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            opacity: 0.9;
+        }
+
+        /* AI Chat Window Styling */
+        #chat-window {
+            position: fixed;
+            bottom: 85px;
+            right: 20px;
+            width: 320px;
+            height: 450px;
+            background: white;
+            border: 3px solid #3e2723;
+            border-radius: 15px;
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+	<marquee style="background: #e67e22; color: white; padding: 10px; font-weight: bold; border-bottom: 2px solid #3e2723;">
+    📢 ATTENTION: Please ask the AI ASSISTANT to confirm if a dish is available before placing your order.
+</marquee>
+	
+
+    <div class="home-hero">
+        <h1 class="bold-logo">CN KITCHEN</h1>
+        <p class="sub-logo">WELCOME TO CN KITCHEN</p>
+        
+        <div class="nav-container">
+            <a href="{{ url_for('menu') }}" class="action-btn btn-order menu">ORDER MENU</a>
+            <a href="{{ url_for('about') }}" class="action-btn btn-about us">ABOUT US</a>
+            <a href="{{ url_for('cart') }}" class="action-btn btn-cart">MY CART 🛒</a>
+            <a href="{{ url_for('reviews') }}" class="action-btn btn-reviews">REVIEWS</a>
+            <a href="{{ url_for('feedback') }}" class="action-btn btn-feedbackr" style="background: #3e2723;">FEEDBACK</a>
+        </div>
+    </div>
+
+    <div onclick="toggleChat()" style="position:fixed; bottom:20px; right:20px; background:#e67e22; color:white; padding:15px 25px; border-radius:50px; cursor:pointer; font-weight:bold; z-index: 1000; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">🤖 AI ASSISTANT</div>
+
+    <div id="chat-window">
+        <div style="background:#3e2723; color:white; padding:15px; border-radius:12px 12px 0 0; font-weight: bold;">CN KITCHEN AI</div>
+        <div id="chat-box" style="flex:1; padding:15px; overflow-y:auto; background:#fff8f0; font-size: 0.9rem; color: #333;">
+            <p><i>Welcome! Ask me about our chefs, menu, or timings.</i></p>
+        </div>
+        <div style="padding: 10px; border-top: 1px solid #ddd; display: flex;">
+            <input type="text" id="chat-in" placeholder="Type a message..." style="flex:1; padding:10px; border:1px solid #ccc; border-radius: 5px; outline: none;">
+            <button onclick="sendMessage()" style="background: #3e2723; color: white; border: none; padding: 10px 15px; margin-left: 5px; border-radius: 5px; cursor: pointer;">Go</button>
+        </div>
+    </div>
+
+    <script>
+	
+        function toggleChat() { 
+            let w = document.getElementById('chat-window'); 
+            w.style.display = (w.style.display === "none" || w.style.display === "") ? "flex" : "none"; 
+        }
+
+        function sendMessage() {
+    let input = document.getElementById('chat-in');
+    let msg = input.value.trim();
+    if (!msg) return;
+
+    let box = document.getElementById('chat-box');
+    
+    // 1. Show your message on the right
+    box.innerHTML += `<p style="text-align:right; margin: 10px 0; color: #1a1a1a;"><b>You:</b> ${msg}</p>`;
+    
+    // Clear the input field
+    input.value = '';
+
+    // 2. Show "Human-like" Typing indicator immediately
+    box.innerHTML += `<p id="typing" style="text-align:left; color:#a67c52; margin: 10px 0;"><i>CN Assistant is typing...</i></p>`;
+    box.scrollTop = box.scrollHeight;
+
+    // 3. Wait 1 second (Simulation), then fetch from Backend
+    setTimeout(() => {
+        fetch('/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: msg })
+        })
+        .then(res => res.json())
+        .then(data => {
+            // Remove the "Typing..." indicator
+            const typingElement = document.getElementById("typing");
+            if (typingElement) typingElement.remove();
+
+            // 4. Show the Bot's actual response
+            box.innerHTML += `<p style="text-align:left; color:#e67e22; margin: 10px 0;"><b>CN Assistant:</b> ${data.reply}</p>`;
+            box.scrollTop = box.scrollHeight;
+        })
+        .catch(err => {
+            // Remove typing indicator if there is an error
+            const typingElement = document.getElementById("typing");
+            if (typingElement) typingElement.remove();
+            box.innerHTML += `<p style="color:red;">Server connection error!</p>`;
+        });
+    }, 1000); // 1000ms delay to feel human
+}
+
+// Keep your Enter key listener below
+document.getElementById('chat-in').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') sendMessage();
+});	    </script>
+	<footer style="background: #3e2723; color: white; padding: 30px; text-align: center; margin-top: 50px; border-top: 5px solid #e67e22;">
+    <p style="margin-bottom: 10px;">&copy; 2026 CN KITCHEN - Neyveli, Tamil Nadu</p>
+    <a href="/admin" style="color: #e67e22; text-decoration: none; font-size: 0.8rem; border: 1px solid #e67e22; padding: 5px 12px; border-radius: 20px; transition: 0.3s;">
+        Staff Login (Admin)
+    </a>
+</footer>
+
+</body>
+</html>

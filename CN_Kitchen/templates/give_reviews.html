@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Give Feedback - CN KITCHEN</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body style="background: #fdf5e6; padding: 40px; font-family: sans-serif;">
+
+    <div style="max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 15px; border: 3px solid #3e2723;">
+        <h2 style="color: #3e2723; text-align: center;">Share Your Experience</h2>
+        
+        <form action="{{ url_for('feedback') }}" method="POST">
+            <div style="margin-bottom: 15px;">
+                <label>Your Name:</label><br>
+                <input type="text" name="name" required style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label>Rating (1-5):</label><br>
+                <select name="rating" style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+                    <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+                    <option value="4">⭐⭐⭐⭐ (Good)</option>
+                    <option value="3">⭐⭐⭐ (Average)</option>
+                    <option value="2">⭐⭐ (Poor)</option>
+                    <option value="1">⭐ (Bad)</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label>Comment:</label><br>
+                <textarea name="comment" rows="4" required style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;"></textarea>
+            </div>
+
+            <button type="submit" style="width: 100%; padding: 15px; background: #3e2723; color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: bold;">SUBMIT FEEDBACK</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('home') }}" style="color: #3e2723;">← Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>

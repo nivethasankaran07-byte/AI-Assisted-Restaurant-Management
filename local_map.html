@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Maps Simulation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { margin: 0; font-family: 'Roboto', sans-serif; overflow: hidden; }
+        
+        /* Realistic Map Background */
+        .map-area {
+            width: 100vw; height: 100vh;
+            background: #aad3df url('https://www.google.com/maps/vt/pb=!1m4!1m3!1i13!2i6043!3i3824!2m3!1e0!2sm!3i633140994!3m8!2sen!3sin!5e1105!12m4!1e68!2m2!1sset!2sRoadmap!4e0!5m1!1e0!23i4111425') no-repeat center;
+            background-size: cover; position: relative;
+        }
+
+        /* Search Bar Logic */
+        .search-container {
+            position: absolute; top: 20px; left: 20px; width: 380px;
+            background: white; border-radius: 25px; padding: 10px 20px;
+            display: flex; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 100;
+        }
+        .search-container input { border: none; outline: none; width: 100%; font-size: 16px; margin-left: 10px; }
+        
+        /* Hide results until search */
+        #map-results { display: none; }
+
+        /* Place Info Card */
+        .place-card {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 400px; background: white; border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); padding: 20px; z-index: 20;
+        }
+        
+        .actions { display: flex; justify-content: space-around; margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px; }
+        .btn { text-align: center; color: #1a73e8; cursor: pointer; text-decoration: none; flex: 1; }
+        .btn i { display: block; font-size: 20px; margin-bottom: 5px; }
+        .btn span { font-size: 12px; }
+
+        /* Pins */
+        .pin { position: absolute; width: 12px; height: 12px; background: #ea4335; border: 2px solid white; border-radius: 50%; }
+        .pin.active { background: #1a73e8; width: 18px; height: 18px; }
+        .label { position: absolute; background: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; top: -25px; left: -15px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+
+    <div class="map-area">
+        <div class="search-container">
+            <i class="fa fa-bars" style="color: #70757a;"></i>
+            <input type="text" id="mapSearch" placeholder="Search Google Maps" onkeypress="handleSearch(event)">
+            <i class="fa fa-search" style="color: #4285f4; cursor: pointer;" onclick="showResults()"></i>
+        </div>
+
+        <div id="map-results">
+            <div class="pin" style="top: 30%; left: 40%;"><div class="label">Maami Mess</div></div>
+            <div class="pin" style="top: 50%; left: 25%;"><div class="label">Vadalur Hotel</div></div>
+            <div class="pin" style="top: 40%; left: 60%;"><div class="label">Villupuram Veg</div></div>
+
+            <div class="pin active" style="top: 48%; left: 50%;">
+                <div class="label" style="color: #1a73e8;">CN KITCHEN</div>
+            </div>
+
+            <div class="place-card">
+                <h2 style="margin:0; font-size: 22px;">CN KITCHEN</h2>
+                <div style="color: #fbbc04; font-size: 14px; margin: 5px 0;">4.8 ★★★★★ (124)</div>
+                <div style="color: #1e8e3e; font-weight: bold; font-size: 14px;">Open • Closes 10:00 pm</div>
+                
+                <div class="actions">
+                    <a href="https://www.google.com/maps/dir//Neyveli+Main+Rd,+Neyveli,+Tamil+Nadu" target="_blank" class="btn">
+                        <i class="fa fa-directions"></i><span>Directions</span>
+                    </a>
+                    <div class="btn"><i class="fa fa-share-alt"></i><span>Share</span></div>
+                    
+                    <a href="http://127.0.0.1:5000/" target="_blank" class="btn">
+                        <i class="fa fa-globe"></i><span>Website</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleSearch(e) {
+            if (e.key === 'Enter') showResults();
+        }
+
+        function showResults() {
+            let query = document.getElementById('mapSearch').value.toLowerCase();
+            // Show results if they search for "restaurant" or "cn kitchen"
+            if (query.includes('rest') || query.includes('cn')) {
+                document.getElementById('map-results').style.display = 'block';
+            } else {
+                alert("Try searching for 'restaurants near me' or 'CN Kitchen'");
+            }
+        }
+    </script>
+
+</body>
+</html>

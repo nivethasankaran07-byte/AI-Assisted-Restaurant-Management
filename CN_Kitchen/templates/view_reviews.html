@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Reviews - CN KITCHEN</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body style="background: #fdf5e6; padding: 40px; font-family: sans-serif;">
+
+    <div style="max-width: 800px; margin: auto;">
+        <h1 style="text-align: center; color: #3e2723;">CUSTOMER REVIEWS</h1>
+        
+        {% for rev in reviews %}
+        <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; border-left: 10px solid #e67e22; box-shadow: 5px 5px 0px #3e2723;">
+            <h3 style="margin: 0; color: #3e2723;">{{ rev[1] }} <span style="color: #e67e22; font-size: 0.9rem;">({{ rev[2] }}/5 ⭐)</span></h3>
+            <p style="margin: 10px 0 0 0; color: #5d4037;">"{{ rev[3] }}"</p>
+        </div>
+        {% endfor %}
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{{ url_for('feedback') }}" class="action-btn" style="padding: 10px 20px; background: #3e2723; color: white; text-decoration: none; border-radius: 50px;">WRITE A REVIEW</a>
+            <br><br>
+            <a href="{{ url_for('home') }}" style="color: #3e2723;">← Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>
